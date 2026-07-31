@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Braze Creative Compass</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            font-size: 11px;
+            line-height: 16px;
+            color: var(--figma-color-text);
+            background: var(--figma-color-bg);
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .container {
+            padding: 12px;
+        }
+
+        /* Header */
+        .header {
+            padding: 12px;
+            border-bottom: 1px solid var(--figma-color-border);
+            background: var(--figma-color-bg);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header h1 {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--figma-color-text);
+        }
+
+        .header p {
+            font-size: 10px;
+            color: var(--figma-color-text-secondary);
+        }
+
+        /* Channel Selector */
+        .channel-selector {
+            margin-bottom: 16px;
+        }
+
+        .channel-selector label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 6px;
+            font-size: 11px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .help-text {
+            font-size: 10px;
+            color: var(--figma-color-text-secondary);
+            font-weight: normal;
+            background: var(--figma-color-bg-secondary);
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            border: 1px solid var(--figma-color-border);
+            display: flex;
+            gap: 6px;
+            align-items: start;
+        }
+
+        select {
+            width: 100%;
+            padding: 6px 8px;
+            border: 1px solid var(--figma-color-border);
+            border-radius: 4px;
+            background: var(--figma-color-bg);
+            color: var(--figma-color-text);
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: var(--figma-color-border-selected);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--figma-color-border);
+        }
+
+        .tab {
+            padding: 8px 12px;
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: var(--figma-color-text-secondary);
+            font-size: 11px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab:hover {
+            color: var(--figma-color-text);
+            background: var(--figma-color-bg-hover);
+        }
+
+        .tab.active {
+            color: var(--figma-color-text-brand);
+            border-bottom-color: var(--figma-color-border-brand);
+        }
+
+        /* Content Sections */
+        .section {
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--figma-color-text);
+        }
+
+        /* Validation Card */
+        .validation-card {
+            background: var(--figma-color-bg-secondary);
+            border: 1px solid var(--figma-color-border);
+            border-radius: 6px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+
+        .validation-card.success {
+            border-left: 3px solid #0ACF83;
+        }
+
+        .validation-card.warning {
+            border-left: 3px solid #FFC700;
+        }
+
+        .validation-card.error {
+            border-left: 3px solid #F24822;
+        }
+
+        .validation-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .validation-label {
+            font-weight: 500;
+            font-size: 11px;
+        }
+
+        .validation-status {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 10px;
+            font-weight: 500;
+        }
+
+        .status-icon {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .status-icon.success {
+            background: #0ACF83;
+        }
+
+        .status-icon.warning {
+            background: #FFC700;
+        }
+
+        .status-icon.error {
+            background: #F24822;
+        }
+
+        .validation-details {
+            font-size: 10px;
+            color: var(--figma-color-text-secondary);
+            line-height: 14px;
+        }
+
+        .char-count {
+            font-size: 12px;
+            font-weight: 600;
+            margin: 4px 0;
+        }
+
+        .char-count.success {
+            color: #0ACF83;
+        }
+
+        .char-count.warning {
+            color: #FFC700;
+        }
+
+        .char-count.error {
+            color: #F24822;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: var(--figma-color-bg-disabled);
+            border-radius: 2px;
+            overflow: hidden;
+            margin: 8px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            transition: width 0.3s, background-color 0.3s;
+        }
+
+        .progress-fill.success {
+            background: #0ACF83;
+        }
+
+        .progress-fill.warning {
+            background: #FFC700;
+        }
+
+        .progress-fill.error {
+            background: #F24822;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--figma-color-bg);
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            padding: 16px;
+            border-bottom: 1px solid var(--figma-color-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            color: var(--figma-color-text-secondary);
+            padding: 0;
+            width: 24px;
+            height: 24px;
+        }
+
+        .modal-body {
+            padding: 16px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .modal-footer {
+            padding: 12px 16px;
+            border-top: 1px solid var(--figma-color-border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .profile-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .profile-item {
+            padding: 12px;
+            border: 1px solid var(--figma-color-border);
+            border-radius: 6px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .profile-item.active {
+            border-color: var(--figma-color-border-brand);
+            background: var(--figma-color-bg-secondary);
+        }
+
+        .profile-item-name {
+            font-weight: 500;
+            font-size: 11px;
+        }
+
+        .profile-item-badge {
+            font-size: 9px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: var(--figma-color-bg-tertiary);
+            color: var(--figma-color-text-secondary);
+        }
+
+        .profile-item-actions {
+            display: flex;
+            gap: 4px;
+        }
+
+        .profile-item-actions button {
+            font-size: 10px;
+            padding: 4px 8px;
+        }
+
+        .edit-profile-form {
+            display: none;
+        }
+
+        .edit-profile-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            font-size: 11px;
+            margin-bottom: 4px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 6px 8px;
+            border: 1px solid var(--figma-color-border);
+            border-radius: 4px;
+            background: var(--figma-color-bg);
+            color: var(--figma-color-text);
+            font-size: 11px;
+        }
+
+        .edit-spec-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10px;
+            margin-top: 8px;
+        }
+
+        .edit-spec-table th,
+        .edit-spec-table td {
+            padding: 6px;
+            border: 1px solid var(--figma-color-border);
+            text-align: left;
+        }
+
+        .edit-spec-table th {
+            background: var(--figma-color-bg-secondary);
+            font-weight: 500;
+        }
+
+        .edit-spec-table input {
+            width: 100%;
+            padding: 4px;
+            border: none;
+            background: transparent;
+            font-size: 10px;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: var(--figma-color-bg-brand-tertiary);
+            border: 1px solid var(--figma-color-border-brand);
+            border-radius: 4px;
+            padding: 10px;
+            margin-bottom: 12px;
+            font-size: 10px;
+            line-height: 14px;
+        }
+
+        .info-box-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Spec Table */
+        .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            font-size: 10px;
+        }
+
+        .spec-table th {
+            text-align: left;
+            padding: 6px 8px;
+            background: var(--figma-color-bg-secondary);
+            font-weight: 600;
+            border-bottom: 1px solid var(--figma-color-border);
+        }
+
+        .spec-table td {
+            padding: 6px 8px;
+            border-bottom: 1px solid var(--figma-color-border);
+            vertical-align: top;
+        }
+
+        .spec-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Buttons */
+        .button {
+            padding: 8px 12px;
+            background: var(--figma-color-bg-brand);
+            color: var(--figma-color-text-onbrand);
+            border: none;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .button:hover {
+            background: var(--figma-color-bg-brand-hover);
+        }
+
+        .button-secondary {
+            background: var(--figma-color-bg-secondary);
+            color: var(--figma-color-text);
+            border: 1px solid var(--figma-color-border);
+        }
+
+        .button-secondary:hover {
+            background: var(--figma-color-bg-hover);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--figma-color-text-secondary);
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+            opacity: 0.3;
+        }
+
+        .empty-state-title {
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--figma-color-text);
+        }
+
+        .empty-state-description {
+            font-size: 10px;
+            line-height: 14px;
+        }
+
+        /* Collapsible */
+        .collapsible {
+            margin-bottom: 8px;
+        }
+
+        .collapsible-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px;
+            background: var(--figma-color-bg-secondary);
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 11px;
+        }
+
+        .collapsible-header:hover {
+            background: var(--figma-color-bg-hover);
+        }
+
+        .collapsible-content {
+            padding: 8px;
+            display: none;
+            font-size: 10px;
+            line-height: 14px;
+        }
+
+        .collapsible.open .collapsible-content {
+            display: block;
+        }
+
+        .collapsible-icon {
+            transition: transform 0.2s;
+        }
+
+        .collapsible.open .collapsible-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: help;
+        }
+
+        .tooltip-icon {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--figma-color-bg-secondary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            font-weight: 600;
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 9px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge.success {
+            background: #E6F7F1;
+            color: #0ACF83;
+        }
+
+        .badge.warning {
+            background: #FFF4CC;
+            color: #B8860B;
+        }
+
+        .badge.error {
+            background: #FFE5E0;
+            color: #F24822;
+        }
+
+        /* Scrollable Content */
+        .scrollable {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        /* Custom Scrollbar */
+        .scrollable::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .scrollable::-webkit-scrollbar-track {
+            background: var(--figma-color-bg);
+        }
+
+        .scrollable::-webkit-scrollbar-thumb {
+            background: var(--figma-color-bg-disabled);
+            border-radius: 4px;
+        }
+
+        .scrollable::-webkit-scrollbar-thumb:hover {
+            background: var(--figma-color-border);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h1>Braze Creative Compass</h1>
+        <div style="display: flex; justify-content: space-between; align-items: start;">
+            <p>Validate designs against Braze specifications</p>
+            <div style="display: flex; gap: 8px; align-items: center;">
+                <button id="scan-page-btn" class="button" style="font-size: 10px; padding: 4px 8px;">Scan Page</button>
+                <button id="settings-btn" class="button" style="font-size: 10px; padding: 4px 8px; min-width: 24px;" title="Settings">⚙️</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="help-text">
+            <span>💡</span>
+            <span>Select a channel, then <strong>Select a Layer</strong> to validate instantly or <strong>Scan
+                    Page</strong> for a full report.</span>
+        </div>
+        <!-- Profile Selector -->
+        <div class="channel-selector">
+            <label for="profile">Validation Profile:</label>
+            <select id="profile">
+                <option value="braze-default">Braze Default</option>
+            </select>
+        </div>
+
+        <!-- Channel Selector -->
+        <div class="channel-selector">
+            <label for="channel">Select Braze Channel:</label>
+
+            <select id="channel">
+                <option value="mobilePush">Mobile Push Notifications</option>
+                <option value="inAppMessages">In-App Messages (IAM)</option>
+                <option value="contentCards">Content Cards</option>
+                <option value="email">Email</option>
+                <option value="webPush">Web Push</option>
+                <option value="sms">SMS/MMS</option>
+                <option value="whatsapp">WhatsApp</option>
+            </select>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" data-tab="validation">Validation</button>
+            <button class="tab" data-tab="scan-results">Scan Results</button>
+            <button class="tab" data-tab="specs">Specifications</button>
+            <button class="tab" data-tab="best-practices">Best Practices</button>
+            <button class="tab" data-tab="about">About</button>
+        </div>
+
+        <!-- Validation Tab -->
+        <div id="validation-tab" class="section active">
+            <div id="validation-content">
+                <div class="empty-state">
+                    <div class="empty-state-icon">📐</div>
+                    <div class="empty-state-title">No Selection</div>
+                    <div class="empty-state-description">
+                        Select a text layer or frame in Figma to validate against Braze specifications
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scan Results Tab -->
+        <div id="scan-results-tab" class="section">
+            <div class="scrollable">
+                <div id="scan-results-content">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🔍</div>
+                        <div class="empty-state-title">No Scan Results</div>
+                        <div class="empty-state-description">
+                            Click "Scan Page" to automatically detect and validate Braze components on this page.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Specifications Tab -->
+        <div id="specs-tab" class="section">
+            <div class="scrollable">
+                <div id="specs-content"></div>
+            </div>
+        </div>
+
+        <!-- Best Practices Tab -->
+        <div id="best-practices-tab" class="section">
+            <div class="scrollable">
+                <div id="best-practices-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Tab -->
+    <div id="about-tab" class="section">
+        <div class="scrollable">
+            <div id="about-tab-content">
+                <div class="info-box" style="background: var(--figma-color-bg); border: none; text-align: center;">
+                    <img src="data:image/png;base64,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"
+                        alt="Base64 Encoded PNG" width="90" height="90">
+                    <br><br>
+                    <h2 style="font-size: 14px; font-weight: 600; margin-bottom: 8px;">Braze Creative Compass</h2>
+                    <p style="color: var(--figma-color-text-secondary); margin-bottom: 16px;">
+                        Validate your Figma designs against Braze channel specifications and best practices.
+                    </p>
+
+                    <div style="margin-bottom: 16px;">
+                        <div style="font-weight: 500; margin-bottom: 4px;">Version</div>
+                        <div style="color: var(--figma-color-text-secondary);">1.0.0</div>
+                    </div>
+
+                    <div style="margin-bottom: 16px;">
+                        <div style="font-weight: 500; margin-bottom: 4px;">Author</div>
+                        <div style="color: var(--figma-color-text-secondary);">Adam Stone</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Profile Settings</h2>
+                <button class="modal-close" id="modal-close-btn">×</button>
+            </div>
+            <div class="modal-body">
+                <div id="profile-list-container">
+                    <ul class="profile-list" id="profile-list"></ul>
+                    <div style="margin-top: 16px;">
+                        <button class="button" id="create-profile-btn">Create New Profile</button>
+                        <button class="button" id="import-profile-btn" style="margin-left: 8px;">Import Profile</button>
+                    </div>
+                </div>
+                <div id="edit-profile-container" class="edit-profile-form">
+                    <div class="form-group">
+                        <label>Profile Name</label>
+                        <input type="text" id="profile-name-input" />
+                    </div>
+                    <div id="profile-specs-editor"></div>
+                    <div class="modal-footer">
+                        <button class="button" id="cancel-edit-btn">Cancel</button>
+                        <button class="button" id="save-profile-btn">Save Profile</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Inline Braze Specifications
+        window.BRAZE_SPECS = {
+            mobilePush: {
+                name: "Mobile Push Notifications",
+                description: "The Ephemeral Layer",
+                textLimits: [
+                    { element: "iOS Title", hardLimit: "1 line (approx. 35-50 chars)", recommended: "30-40", notes: "Critical for scanability and avoiding truncation with ellipsis" },
+                    { element: "iOS Body", hardLimit: "~4 lines (150-160 chars) on Lock Screen", recommended: "120", notes: "Front-load critical information as text can be reduced to 3 lines to accommodate visuals" },
+                    { element: "Android Title", hardLimit: "1 line", recommended: "30-40", notes: "Full hook read at a glance" },
+                    { element: "Android Body (Collapsed)", hardLimit: "~1 line (40-50 chars)", recommended: "40", notes: "Truncates aggressively; first 40 chars are critical" },
+                    { element: "Android Body (Expanded)", hardLimit: "~8 lines (450 chars)", recommended: "200", notes: "User must actively expand; brevity still wins" }
+                ],
+                imageSpecs: [
+                    { type: "iOS Rich Push", aspectRatio: "2:1", dimensions: "Rec. 1038x1038 px (renders at 1038x519 px)", fileSize: "< 10 MB (Hard), < 500 KB (Rec for latency)", notes: "Images load asynchronously; large files risk timeout on slow networks" },
+                    { type: "Android Expanded Push", aspectRatio: "2:1", dimensions: "Rec. 1024x512 px", fileSize: "< 500 KB", notes: "Optimize aggressively for 3G/4G networks" }
+                ],
+                bestPractices: [
+                    "Front-load critical information in the first 40 characters",
+                    "Optimize images aggressively (< 500 KB) to minimize latency",
+                    "Test on both iOS and Android devices",
+                    "Consider truncation on different screen sizes"
+                ],
+                warnings: [
+                    "Android Channels: Required since Android 8.0 (Oreo). Misclassifying risks user disabling all app notifications",
+                    "Priority Levels: Use 'Default' (0) for standard engagement. Overusing 'High' or 'Max' leads to alert fatigue"
+                ]
+            },
+            inAppMessages: {
+                name: "In-App Messages (IAM)",
+                description: "The Visual Canvas",
+                textLimits: [
+                    { element: "Slideup Body Text", hardLimit: "140 chars", recommended: "140", notes: "Brevity is mandatory. Recommend 3 lines max" },
+                    { element: "Modal Header Text", hardLimit: "N/A", recommended: "40-50", notes: "Prevent pushing body text off-screen. 1-2 lines recommended" },
+                    { element: "Modal Body Text", hardLimit: "N/A", recommended: "150", notes: "3-4 lines. Scrolling enabled but discouraged for conversion" },
+                    { element: "Modal Buttons (CTA)", hardLimit: "N/A", recommended: "15-20", notes: "Prevent wrapping on small screens. Max 2 buttons" }
+                ],
+                imageSpecs: [
+                    { type: "Slideup Image", aspectRatio: "1:1", dimensions: "Rec. 150x150 px", fileSize: "5 MB", notes: "50x50 pixel container; images scaled to fit" },
+                    { type: "Modal Image + Text", aspectRatio: "29:10", dimensions: "Rec. 1450x500 px", fileSize: "5 MB", notes: "Banner style header image" },
+                    { type: "Modal Image Only", aspectRatio: "1:1", dimensions: "Max 1200x2000 px; Min 600x600 px", fileSize: "5 MB", notes: "Container resizes to fit image ratio" },
+                    { type: "Fullscreen Portrait (Image + Text)", aspectRatio: "6:5", dimensions: "Rec. 1200x1000 px", fileSize: "5 MB", notes: "Image fills top 50%" },
+                    { type: "Fullscreen Portrait (Image Only)", aspectRatio: "3:5", dimensions: "Rec. 1200x2000 px", fileSize: "5 MB", notes: "Cropping on L/R edges on tall devices" }
+                ],
+                bestPractices: [
+                    "Use high-quality images optimized for mobile",
+                    "Test on multiple device sizes",
+                    "Keep text concise and scannable",
+                    "Use contrasting colors for CTAs",
+                    "Consider safe zones for fullscreen messages"
+                ],
+                warnings: [
+                    "HTML IAMs: Requires developer implementation. Test thoroughly across devices",
+                    "Dark Mode: Plan for dark mode rendering with appropriate CSS media queries"
+                ]
+            },
+            contentCards: {
+                name: "Content Cards",
+                description: "The Persistent Feed",
+                textLimits: [
+                    { element: "Title", hardLimit: "N/A", recommended: "30-40", notes: "Truncates with ellipsis on overflow. 1-2 lines recommended" },
+                    { element: "Description", hardLimit: "N/A", recommended: "80-120", notes: "Keep concise for feed scanning. 2-3 lines recommended" }
+                ],
+                imageSpecs: [
+                    { type: "Classic Card Image", aspectRatio: "1:1", dimensions: "Rec. 600x600 px", fileSize: "< 1 MB", notes: "Square format for consistent feed display" },
+                    { type: "Captioned Image Card", aspectRatio: "4:3", dimensions: "Rec. 600x450 px", fileSize: "< 1 MB", notes: "Landscape orientation" },
+                    { type: "Banner Card", aspectRatio: "6:1", dimensions: "Rec. 1200x200 px", fileSize: "< 1 MB", notes: "Full-width banner format" }
+                ],
+                bestPractices: [
+                    "Design for persistent visibility in feed",
+                    "Use clear, action-oriented CTAs",
+                    "Optimize images for quick loading",
+                    "Test dismissal behavior"
+                ],
+                warnings: [
+                    "GIF Limitation: Mobile Content Cards do not natively support animated GIFs without custom developer work"
+                ]
+            },
+            email: {
+                name: "Email",
+                description: "The Detailed Messenger",
+                textLimits: [
+                    { element: "Subject Line", hardLimit: "N/A", recommended: "40-50", notes: "Mobile preview shows ~30-40 chars; desktop ~60-70 chars" },
+                    { element: "Preheader", hardLimit: "N/A", recommended: "80-100", notes: "Complements subject line; avoid duplicating it" },
+                    { element: "From Name", hardLimit: "N/A", recommended: "20", notes: "Recognizable brand or person name" },
+                    { element: "Headline", hardLimit: "N/A", recommended: "30-50", notes: "Clear, scannable headers" },
+                    { element: "Subheadline", hardLimit: "70 chars", recommended: "50", notes: "Ideal 10–30 words as a tease for the paragraph below; often effective at roughly double the headline length. Keep under 70 characters for maximum scannability and impact." },
+                    { element: "Body Text", hardLimit: "N/A", recommended: "200", notes: "Main email content. Keep paragraphs short." },
+                    { element: "Button Text", hardLimit: "N/A", recommended: "15-20", notes: "Action-oriented CTA. Keep concise." }
+                ],
+                imageSpecs: [
+                    { type: "Header Image", aspectRatio: "Flexible", dimensions: "Rec. 600px wide", fileSize: "< 200 KB", notes: "Standard email width" },
+                    { type: "Hero Image", aspectRatio: "2:1", dimensions: "Rec. 600x300 px", fileSize: "< 200 KB", notes: "Above the fold impact" }
+                ],
+                bestPractices: [
+                    "Use Alt Text for all images",
+                    "Design for both light and dark mode",
+                    "Test across major email clients (Gmail, Outlook, Apple Mail)",
+                    "Use web-safe fonts with fallbacks",
+                    "Ensure WCAG 2.0 color contrast"
+                ],
+                warnings: [
+                    "Dark Mode: Use CSS media queries and test logos/graphics on dark backgrounds",
+                    "Image Blocking: Design assuming images may not load; use alt text and live text for critical content"
+                ]
+            },
+            webPush: {
+                name: "Web Push",
+                description: "Browser Notifications",
+                textLimits: [
+                    { element: "Title", hardLimit: "Varies by browser", recommended: "30-40", notes: "Similar to mobile push constraints" },
+                    { element: "Body", hardLimit: "Varies by browser", recommended: "120", notes: "Front-load important information" }
+                ],
+                imageSpecs: [
+                    { type: "Large Image", aspectRatio: "2:1", dimensions: "Rec. 360x180 px to 1440x720 px", fileSize: "< 500 KB", notes: "Supported in Chrome, Firefox, Edge" },
+                    { type: "Icon", aspectRatio: "1:1", dimensions: "Rec. 192x192 px", fileSize: "< 100 KB", notes: "Square badge/icon" }
+                ],
+                bestPractices: [
+                    "Test across browsers (Chrome, Firefox, Safari, Edge)",
+                    "Use clear, actionable messaging",
+                    "Optimize images for web"
+                ],
+                warnings: [
+                    "Browser Support: Varies significantly across browsers and operating systems",
+                    "Permission Required: Users must grant permission; design opt-in flow carefully"
+                ]
+            },
+            sms: {
+                name: "SMS/MMS",
+                description: "The Direct Line",
+                textLimits: [
+                    { element: "SMS Body (GSM-7)", hardLimit: "160 chars per segment", recommended: "160", notes: "Standard encoding; most cost-effective" },
+                    { element: "SMS Body (UCS-2/Unicode)", hardLimit: "70 chars per segment", recommended: "70", notes: "Triggered by emojis, smart quotes, special characters; higher cost" },
+                    { element: "MMS Body", hardLimit: "1600 chars", recommended: "500", notes: "Supports images and longer text" }
+                ],
+                imageSpecs: [
+                    { type: "MMS Image", aspectRatio: "Flexible", dimensions: "Rec. 1200px max width", fileSize: "< 500 KB", notes: "JPEG or PNG; some carriers compress heavily" }
+                ],
+                bestPractices: [
+                    "Avoid smart quotes and special characters to prevent UCS-2 encoding",
+                    "Include clear opt-out instructions",
+                    "Front-load important information",
+                    "Test across carriers"
+                ],
+                warnings: [
+                    "Encoding Alert: Non-GSM-7 characters (smart quotes, emojis) trigger UCS-2 encoding, reducing character limit to 70 and increasing cost"
+                ]
+            },
+            whatsapp: {
+                name: "WhatsApp",
+                description: "Template-Based Messaging",
+                textLimits: [
+                    { element: "Header Text", hardLimit: "60 chars", recommended: "50", notes: "Optional component" },
+                    { element: "Body Text", hardLimit: "1024 chars", recommended: "500", notes: "Main message content; supports variables" },
+                    { element: "Footer Text", hardLimit: "60 chars", recommended: "50", notes: "Optional; typically used for disclaimers" },
+                    { element: "Button Text", hardLimit: "20 chars per button", recommended: "15", notes: "Max 3 buttons (or 2 buttons + 1 CTA button)" }
+                ],
+                imageSpecs: [
+                    { type: "Header Image", aspectRatio: "Flexible", dimensions: "N/A", fileSize: "< 5 MB", notes: "JPEG or PNG" },
+                    { type: "Header Video", aspectRatio: "Flexible", dimensions: "N/A", fileSize: "< 16 MB", notes: "MP4 format" }
+                ],
+                bestPractices: [
+                    "Templates require WhatsApp approval before use",
+                    "Use clear, conversational language",
+                    "Avoid overly promotional content",
+                    "Include clear CTA"
+                ],
+                warnings: [
+                    "Template Approval: All templates must be approved by WhatsApp before sending; plan for approval time",
+                    "Character Limits: Strictly enforced; templates rejected if limits exceeded"
+                ]
+            }
+        };
+
+        window.GENERAL_BEST_PRACTICES = [
+            "Graceful Degradation: Design for scenarios where rich media might not load or text is truncated",
+            "Latency & Performance: Aggressively optimize file sizes to ensure fast loading and avoid timeouts",
+            "Accessibility: Prioritize Alt Text, ensure WCAG 2.0 color contrast ratios, avoid embedding critical text in images",
+            "Dark Mode: Plan for dark mode rendering with appropriate CSS media queries",
+            "'Smart Quotes' & Encoding: Be vigilant about special characters in SMS to prevent unexpected cost increases"
+        ];
+
+        window.GSM7_CHARS = "@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞ ÆæßÉ !\"#¤%&'()*+,-./0123456789:;<=>?¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§¿abcdefghijklmnopqrstuvwxyzäöñüà";
+        window.GSM7_EXTENDED = "^{}\\[~]|€";
+
+        window.isGSM7 = function (text) {
+            const allGSM7 = window.GSM7_CHARS + window.GSM7_EXTENDED;
+            for (let char of text) {
+                if (!allGSM7.includes(char)) {
+                    return false;
+                }
+            }
+            return true;
+        };
+
+        window.calculateSMSSegments = function (text) {
+            const isGSM = window.isGSM7(text);
+            const encoding = isGSM ? 'GSM-7' : 'UCS-2';
+            const charsPerSegment = isGSM ? 160 : 70;
+            const segments = Math.ceil(text.length / charsPerSegment);
+
+            return { segments, encoding, charsPerSegment };
+        };
+    </script>
+    <script>
+        // Tab switching
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabName = tab.dataset.tab;
+
+                // Update active tab
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                // Update active section
+                document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                document.getElementById(`${tabName}-tab`).classList.add('active');
+            });
+        });
+
+        // Channel selector
+        const channelSelect = document.getElementById('channel');
+        let currentChannel = 'mobilePush';
+
+        channelSelect.addEventListener('change', (e) => {
+            currentChannel = e.target.value;
+            updateSpecifications();
+            updateBestPractices();
+            // Re-validate current selection with new channel
+            if (window.currentSelectionData && window.currentSelectionData.hasSelection) {
+                validateSelection(window.currentSelectionData);
+            }
+        });
+
+        // Store current selection data
+        window.currentSelectionData = null;
+
+
+        // Process raw results against specs
+        function processScanResults(rawFrames) {
+            return rawFrames.map(frame => {
+                const specs = window.BRAZE_SPECS[frame.channel];
+                const items = [];
+
+                if (specs) {
+                    // Precompute text-child order for position-aware matching (e.g. 2nd text = Subheadline in email)
+                    const textChildren = frame.children.filter(c => c.type === 'TEXT');
+
+                    frame.children.forEach(child => {
+                        // Find BEST match among all text specs
+                        if (child.type === 'TEXT' && specs.textLimits) {
+                            let bestMatch = null;
+                            let maxScore = 0;
+                            const textIndex = textChildren.indexOf(child);
+
+                            specs.textLimits.forEach(limit => {
+                                const specName = normalize(limit.element);
+                                const layerName = normalize(child.name);
+                                let score = 0;
+
+                                // Alias Mapping - use current profile aliases
+                                const aliases = getCurrentProfileAliases();
+
+                                // 1. Exact Match (Highest Priority)
+                                if (specName === layerName) score = 100;
+
+                                // 2. Alias Match
+                                else {
+                                    let aliasFound = false;
+                                    for (const [key, values] of Object.entries(aliases)) {
+                                        if (specName.includes(key)) {
+                                            if (values.some(v => layerName.includes(v))) {
+                                                aliasFound = true;
+                                                break;
+                                            }
+                                            // Check parent name for buttons matches
+                                            if (key === 'button' && child.parentName) {
+                                                const parentName = normalize(child.parentName);
+                                                if (values.some(v => parentName.includes(v))) {
+                                                    aliasFound = true;
+                                                    break;
+                                                }
+                                            }
+                                        }
+                                    }
+                                    if (aliasFound) score = 80;
+                                }
+
+                                // 3. Partial Match (Containment)
+                                if (score === 0) {
+                                    // Layer contains Spec (e.g. "Mobile Push Title" contains "Title") -> Good match
+                                    if (layerName.includes(specName)) {
+                                        score = 60;
+                                    }
+                                    // Spec contains Layer (e.g. "Body Text" contains "Text") -> Weak match, prone to false positives
+                                    else if (specName.includes(layerName)) {
+                                        // Ignore if layer name is too generic (short) to prevent "Text" matching everything
+                                        if (layerName.length > 3) {
+                                            score = 10;
+                                        }
+                                    }
+                                }
+
+                                // 4. Position-based bonus (Email): 2nd text block is often Subheadline; 3rd+ often Body
+                                if (frame.channel === 'email') {
+                                    if (textIndex === 1 && specName === 'subheadline') score += 40;
+                                    if (textIndex >= 2 && specName === 'bodytext') score += 20;
+                                }
+
+                                if (score > maxScore) {
+                                    maxScore = score;
+                                    bestMatch = limit;
+                                }
+                            });
+
+                            if (bestMatch) {
+                                const limit = bestMatch;
+                                const recommended = parseInt(limit.recommended.match(/\d+/)?.[0] || '999');
+                                const hard = limit.hardLimit ? parseInt(limit.hardLimit.match(/\d+/)?.[0] || '9999') : null;
+
+                                if (hard && child.length > hard) {
+                                    items.push({ id: child.id, name: child.name, type: limit.element, status: 'error', message: `Exceeds hard limit (${child.length}/${hard})` });
+                                } else if (child.length > recommended) {
+                                    items.push({ id: child.id, name: child.name, type: limit.element, status: 'warning', message: `Exceeds recommended (${child.length}/${recommended})` });
+                                } else {
+                                    items.push({ id: child.id, name: child.name, type: limit.element, status: 'success', message: 'OK' });
+                                }
+                            }
+                        }
+
+                        // Image Validation (Best Match Logic)
+                        if (child.type === 'IMAGE' && specs.imageSpecs) {
+                            let bestSpec = null;
+                            let maxScore = 0;
+
+                            specs.imageSpecs.forEach(spec => {
+                                const specName = normalize(spec.type);
+                                const layerName = normalize(child.name);
+                                let score = 0;
+
+                                // Alias Mapping - use current profile aliases
+                                const aliases = getCurrentProfileAliases();
+
+                                if (specName === layerName) score = 100;
+                                else {
+                                    for (const [key, values] of Object.entries(aliases)) {
+                                        if (specName.includes(key) && values.some(v => layerName.includes(v))) {
+                                            score = 80;
+                                            break;
+                                        }
+                                    }
+                                }
+
+                                if (score === 0) {
+                                    if (layerName.includes(specName)) score = 60;
+                                    else if (specName.includes(layerName) && layerName.length > 3) score = 10;
+                                }
+
+                                if (score > maxScore) {
+                                    maxScore = score;
+                                    bestSpec = spec;
+                                }
+                            });
+
+                            if (bestSpec && bestSpec.aspectRatio) {
+                                const spec = bestSpec;
+                                if (child.aspectRatio !== spec.aspectRatio) {
+                                    items.push({ id: child.id, name: child.name, type: spec.type, status: 'warning', message: `Ratio ${child.aspectRatio} != ${spec.aspectRatio}` });
+                                } else {
+                                    items.push({ id: child.id, name: child.name, type: spec.type, status: 'success', message: 'Ratio Match' });
+                                }
+                            }
+                        }
+                    });
+                }
+
+                return {
+                    id: frame.id,
+                    name: frame.name,
+                    channel: specs ? specs.name : frame.channel,
+                    items: items, // Return all matched items
+                    passed: items.every(i => i.status === 'success')
+                };
+            });
+        }
+
+
+        function normalize(str) {
+            return str.toLowerCase().replace(/[^a-z0-9]/g, '');
+        }
+
+        // Scan Page Button
+        document.getElementById('scan-page-btn').addEventListener('click', () => {
+            parent.postMessage({ pluginMessage: { type: 'scan-page' } }, '*');
+        });
+
+        // Display scan results
+        function displayScanResults(results) {
+            const content = document.getElementById('scan-results-content');
+
+            if (results.length === 0) {
+                content.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🤷</div>
+                        <div class="empty-state-title">No Braze Frames Found</div>
+                        <div class="empty-state-description">
+                            Ensure your frames are named with the channel name (e.g., "Braze - Mobile Push").
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            // Calculate total components found
+            const totalComponents = results.reduce((acc, result) => acc + (result.items ? result.items.length : 0), 0);
+
+            let html = `<div class="info-box"><div class="info-box-title">Found ${totalComponents} Components in ${results.length} Frame(s)</div><span>💡</span><span>Select a item from the list to inspect the component directly.</span></div>`;
+
+            results.forEach(result => {
+                const status = result.passed ? 'success' : 'warning';
+
+                let detailsHtml = '';
+                if (result.items && result.items.length > 0) {
+                    detailsHtml = '<div style="margin-top: 8px; border-top: 1px solid var(--figma-color-border); padding-top: 8px;">';
+                    result.items.forEach(item => {
+                        const icon = item.status === 'success' ? '✅' : (item.status === 'error' ? '❌' : '⚠️');
+                        detailsHtml += `
+                            <div 
+                                style="display: flex; justify-content: space-between; font-size: 10px; margin-bottom: 4px; cursor: pointer; padding: 2px 4px; border-radius: 4px;" 
+                                class="hover-bg"
+                                onclick="selectNode('${item.id || result.id}'); event.stopPropagation();"
+                            >
+                                <span>${icon} <strong>${item.name}</strong> <span style="color: var(--figma-color-text-secondary);">(${item.type})</span></span>
+                                <span>${item.message === 'OK' ? '' : item.message}</span>
+                            </div>
+                        `;
+                    });
+                    detailsHtml += '</div>';
+                } else {
+                    detailsHtml = '<div style="margin-top: 8px; font-size: 10px; color: var(--figma-color-text-secondary);">No recognizable layers found (Title, Body, Image, etc.)</div>';
+                }
+
+                html += `
+                    <div class="validation-card ${status}" style="cursor: pointer;" onclick="selectNode('${result.id}')">
+                        <div class="validation-header">
+                            <div class="validation-label">${result.name}</div>
+                            <div class="validation-status">
+                                <span class="badge ${status}">${result.channel}</span>
+                            </div>
+                        </div>
+                        ${detailsHtml}
+                    </div>
+                `;
+            });
+
+            content.innerHTML = html;
+        }
+
+        // Helper to select a node from results
+        window.selectNode = function (id) {
+            parent.postMessage({ pluginMessage: { type: 'select-node', id: id } }, '*');
+        }
+
+        // Validate selection
+        function validateSelection(data) {
+            const validationContent = document.getElementById('validation-content');
+
+            if (!data.hasSelection) {
+                validationContent.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">📐</div>
+            <div class="empty-state-title">No Selection</div>
+            <div class="empty-state-description">
+              Select a text layer or frame in Figma to validate against Braze specifications
+            </div>
+          </div>
+        `;
+                return;
+            }
+
+            let html = '';
+
+            // Group: Text Validation
+            html += '<h3 class="section-title">Text Validation</h3>';
+            if (data.text) {
+                html += validateText(data.text);
+            } else {
+                html += '<div style="font-size: 11px; color: var(--figma-color-text-secondary); margin-bottom: 12px; font-style: italic;">No text data in selection</div>';
+            }
+
+            // Group: Image Validation
+            html += '<h3 class="section-title">Image Validation</h3>';
+            if (data.dimensions) {
+                html += validateDimensions(data.dimensions);
+            } else {
+                html += '<div style="font-size: 11px; color: var(--figma-color-text-secondary); margin-bottom: 12px; font-style: italic;">No dimension data in selection</div>';
+            }
+
+            // Group: Color Contrast
+            if (data.textColor && data.backgroundColor) {
+                html += validateColorContrast(data.textColor, data.backgroundColor);
+            }
+
+            // If no specific validation logic was triggered (but we have data), show generic info
+            if (!data.text && !data.dimensions) {
+                html += `
+          <div class="info-box">
+            <div class="info-box-title">ℹ️ Node Selected</div>
+            <div>Type: ${data.nodeType}</div>
+            <div>Name: ${data.nodeName}</div>
+          </div>
+        `;
+            }
+
+            validationContent.innerHTML = html;
+        }
+
+        // Validate text content
+        function validateText(textData) {
+            const specs = window.BRAZE_SPECS[currentChannel];
+            if (!specs || !specs.textLimits) return '';
+
+            const length = textData.length;
+            let html = '';
+
+            // Check against each text limit for the channel
+            specs.textLimits.forEach(limit => {
+                const recommended = parseInt(limit.recommended.match(/\d+/)?.[0] || '999');
+                const hard = limit.hardLimit ? parseInt(limit.hardLimit.match(/\d+/)?.[0] || '9999') : null;
+
+                let status = 'success';
+                let statusText = 'OK';
+                let percentage = (length / recommended) * 100;
+
+                if (hard && length > hard) {
+                    status = 'error';
+                    statusText = 'Exceeds Hard Limit';
+                } else if (length > recommended) {
+                    status = 'warning';
+                    statusText = 'Exceeds Recommended';
+                }
+
+                html += `
+          <div class="validation-card ${status}">
+            <div class="validation-header">
+              <div class="validation-label">${limit.element}</div>
+              <div class="validation-status">
+                <span class="status-icon ${status}"></span>
+                <span>${statusText}</span>
+              </div>
+            </div>
+            <div class="char-count ${status}">${length} / ${recommended} chars</div>
+            <div class="progress-bar">
+              <div class="progress-fill ${status}" style="width: ${Math.min(percentage, 100)}%"></div>
+            </div>
+            <div class="validation-details">
+              ${limit.notes}
+              ${hard ? `<br><strong>Hard Limit:</strong> ${limit.hardLimit}` : ''}
+            </div>
+          </div>
+        `;
+            });
+
+            // SMS encoding check
+            if (currentChannel === 'sms') {
+                const smsInfo = window.calculateSMSSegments(textData.content);
+                const encodingStatus = smsInfo.encoding === 'GSM-7' ? 'success' : 'warning';
+
+                html += `
+          <div class="validation-card ${encodingStatus}">
+            <div class="validation-header">
+              <div class="validation-label">SMS Encoding</div>
+              <div class="validation-status">
+                <span class="status-icon ${encodingStatus}"></span>
+                <span>${smsInfo.encoding}</span>
+              </div>
+            </div>
+            <div class="validation-details">
+              Segments: ${smsInfo.segments} × ${smsInfo.charsPerSegment} chars/segment
+              ${smsInfo.encoding === 'UCS-2' ? '<br><strong>⚠️ Warning:</strong> Special characters detected. Using UCS-2 encoding increases cost.' : ''}
+            </div>
+          </div>
+        `;
+            }
+
+            return html;
+        }
+
+        // Validate dimensions and aspect ratio
+        function validateDimensions(dimensions) {
+            const specs = window.BRAZE_SPECS[currentChannel];
+            if (!specs || !specs.imageSpecs) return '';
+
+            let html = '';
+
+            // Find matching image spec
+            const currentRatio = dimensions.aspectRatio;
+
+            specs.imageSpecs.forEach(spec => {
+                if (spec.aspectRatio) {
+                    const matches = currentRatio === spec.aspectRatio;
+                    const status = matches ? 'success' : 'warning';
+
+                    html += `
+            <div class="validation-card ${status}">
+              <div class="validation-header">
+                <div class="validation-label">${spec.type}</div>
+                <div class="validation-status">
+                  <span class="status-icon ${status}"></span>
+                  <span>${matches ? 'Matches' : 'Different'}</span>
+                </div>
+              </div>
+              <div class="validation-details">
+                <strong>Current:</strong> ${currentRatio} (${Math.round(dimensions.width)}×${Math.round(dimensions.height)}px)<br>
+                <strong>Recommended:</strong> ${spec.aspectRatio}
+                ${spec.dimensions ? `<br><strong>Dimensions:</strong> ${spec.dimensions}` : ''}
+                ${spec.fileSize ? `<br><strong>File Size:</strong> ${spec.fileSize}` : ''}
+                <br><br>${spec.notes}
+              </div>
+            </div>
+          `;
+                }
+            });
+
+            return html;
+        }
+
+        // Validate color contrast
+        function validateColorContrast(textColor, bgColor) {
+            const contrast = calculateContrastRatio(textColor, bgColor);
+
+            let status = 'error';
+            let level = 'Fail';
+
+            if (contrast >= 7) {
+                status = 'success';
+                level = 'AAA';
+            } else if (contrast >= 4.5) {
+                status = 'success';
+                level = 'AA';
+            } else if (contrast >= 3) {
+                status = 'warning';
+                level = 'AA Large';
+            }
+
+            return `
+        <div class="section-title">Accessibility</div>
+        <div class="validation-card ${status}">
+          <div class="validation-header">
+            <div class="validation-label">Color Contrast</div>
+            <div class="validation-status">
+              <span class="status-icon ${status}"></span>
+              <span>WCAG ${level}</span>
+            </div>
+          </div>
+          <div class="validation-details">
+            Contrast Ratio: <strong>${contrast.toFixed(2)}:1</strong><br>
+            ${contrast >= 4.5 ? '✓ Meets WCAG 2.0 AA standards' : '⚠️ May not meet accessibility standards'}
+          </div>
+        </div>
+      `;
+        }
+
+        // Calculate contrast ratio (WCAG 2.0)
+        function calculateContrastRatio(color1, color2) {
+            const l1 = getLuminance(color1);
+            const l2 = getLuminance(color2);
+            const lighter = Math.max(l1, l2);
+            const darker = Math.min(l1, l2);
+            return (lighter + 0.05) / (darker + 0.05);
+        }
+
+        function getLuminance(color) {
+            const rgb = [color.r, color.g, color.b].map(val => {
+                val = val <= 0.03928 ? val / 12.92 : Math.pow((val + 0.055) / 1.055, 2.4);
+                return val;
+            });
+            return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+        }
+
+        // Update specifications tab
+        function updateSpecifications() {
+            const specs = window.BRAZE_SPECS[currentChannel];
+            if (!specs) return;
+
+            let html = `<h2 class="section-title">${specs.name}</h2>`;
+            html += `<p style="margin-bottom: 16px; color: var(--figma-color-text-secondary);">${specs.description}</p>`;
+
+            // Text Limits
+            if (specs.textLimits && specs.textLimits.length > 0) {
+                html += '<h3 class="section-title">Text Limits</h3>';
+                html += '<table class="spec-table"><thead><tr><th>Element</th><th>Recommended</th><th>Notes</th></tr></thead><tbody>';
+                specs.textLimits.forEach(limit => {
+                    html += `
+            <tr>
+              <td><strong>${limit.element}</strong></td>
+              <td>${limit.recommended}${limit.hardLimit ? `<br><small>Hard: ${limit.hardLimit}</small>` : ''}</td>
+              <td>${limit.notes}</td>
+            </tr>
+          `;
+                });
+                html += '</tbody></table>';
+            }
+
+            // Image Specs
+            if (specs.imageSpecs && specs.imageSpecs.length > 0) {
+                html += '<h3 class="section-title">Image Specifications</h3>';
+                html += '<table class="spec-table"><thead><tr><th>Type</th><th>Specs</th><th>Notes</th></tr></thead><tbody>';
+                specs.imageSpecs.forEach(spec => {
+                    html += `
+            <tr>
+              <td><strong>${spec.type}</strong></td>
+              <td>
+                ${spec.aspectRatio ? `Ratio: ${spec.aspectRatio}<br>` : ''}
+                ${spec.dimensions ? `${spec.dimensions}<br>` : ''}
+                ${spec.fileSize ? `Size: ${spec.fileSize}` : ''}
+              </td>
+              <td>${spec.notes}</td>
+            </tr>
+          `;
+                });
+                html += '</tbody></table>';
+            }
+
+            document.getElementById('specs-content').innerHTML = html;
+        }
+
+        // Update best practices tab
+        function updateBestPractices() {
+            const specs = window.BRAZE_SPECS[currentChannel];
+            if (!specs) return;
+
+            let html = `<h2 class="section-title">${specs.name} - Best Practices</h2>`;
+
+            // Best Practices
+            if (specs.bestPractices && specs.bestPractices.length > 0) {
+                html += '<div class="info-box"><div class="info-box-title">✅ Best Practices</div><ul style="margin-left: 16px; margin-top: 8px;">';
+                specs.bestPractices.forEach(practice => {
+                    html += `<li style="margin-bottom: 6px;">${practice}</li>`;
+                });
+                html += '</ul></div>';
+            }
+
+            // Warnings
+            if (specs.warnings && specs.warnings.length > 0) {
+                html += '<div class="info-box" style="background: #FFF4CC; border-color: #FFC700;"><div class="info-box-title">⚠️ Important Warnings</div><ul style="margin-left: 16px; margin-top: 8px;">';
+                specs.warnings.forEach(warning => {
+                    html += `<li style="margin-bottom: 6px;">${warning}</li>`;
+                });
+                html += '</ul></div>';
+            }
+
+            // General Best Practices
+            html += '<h3 class="section-title" style="margin-top: 20px;">General Best Practices (All Channels)</h3>';
+            html += '<ul style="margin-left: 16px;">';
+            window.GENERAL_BEST_PRACTICES.forEach(practice => {
+                html += `<li style="margin-bottom: 8px;">${practice}</li>`;
+            });
+            html += '</ul>';
+
+            document.getElementById('best-practices-content').innerHTML = html;
+        }
+
+        // Initialize
+        updateSpecifications();
+        updateBestPractices();
+
+        // ===== PROFILE MANAGEMENT =====
+        let profiles = [];
+        let currentProfileId = 'braze-default';
+        let editingProfileId = null;
+
+        // Default aliases for matching layer names to specs
+        const DEFAULT_ALIASES = {
+            'headline': ['title', 'header', 'h1', 'h2', 'h3', 'heading'],
+            'subheadline': ['subhead', 'subheadline', 'subheader', 'subheading', 'description', 'intro', 'teaser', 'lead'],
+            'bodytext': ['body', 'paragraph', 'text', 'content', 'p', 'desc'],
+            'subjectline': ['subject'],
+            'button': ['button', 'cta', 'btn', 'action', 'link'],
+            'herozimage': ['hero', 'mainimage', 'banner'],
+            'headerimage': ['logo', 'headerimg']
+        };
+
+        // Create default profile from BRAZE_SPECS
+        function createDefaultProfile() {
+            return {
+                id: 'braze-default',
+                name: 'Braze Default',
+                isDefault: true,
+                isReadOnly: true,
+                specs: JSON.parse(JSON.stringify(window.BRAZE_SPECS)),
+                aliases: JSON.parse(JSON.stringify(DEFAULT_ALIASES))
+            };
+        }
+
+        // Load profiles from storage
+        async function loadProfiles() {
+            parent.postMessage({ pluginMessage: { type: 'load-profiles' } }, '*');
+        }
+
+        // Save profiles to storage
+        async function saveProfiles() {
+            parent.postMessage({ 
+                pluginMessage: { 
+                    type: 'save-profiles', 
+                    data: { profiles, defaultProfileId: currentProfileId } 
+                } 
+            }, '*');
+        }
+
+        // Get current profile specs
+        function getCurrentProfileSpecs() {
+            const profile = profiles.find(p => p.id === currentProfileId) || createDefaultProfile();
+            return profile.specs;
+        }
+
+        // Get current profile aliases
+        function getCurrentProfileAliases() {
+            const profile = profiles.find(p => p.id === currentProfileId) || createDefaultProfile();
+            return profile.aliases || DEFAULT_ALIASES;
+        }
+
+        // Update all references to use current profile
+        function updateProfileReferences() {
+            window.BRAZE_SPECS = getCurrentProfileSpecs();
+            updateSpecifications();
+            updateBestPractices();
+            if (window.currentSelectionData && window.currentSelectionData.hasSelection) {
+                validateSelection(window.currentSelectionData);
+            }
+        }
+
+        // Render profile list
+        function renderProfileList() {
+            const list = document.getElementById('profile-list');
+            list.innerHTML = '';
+            
+            profiles.forEach(profile => {
+                const li = document.createElement('li');
+                li.className = 'profile-item' + (profile.id === currentProfileId ? ' active' : '');
+                li.innerHTML = `
+                    <div>
+                        <div class="profile-item-name">${profile.name}</div>
+                        ${profile.isReadOnly ? '<span class="profile-item-badge">Read-only</span>' : ''}
+                        ${profile.id === currentProfileId ? '<span class="profile-item-badge">Active</span>' : ''}
+                    </div>
+                    <div class="profile-item-actions">
+                        ${!profile.isReadOnly ? `
+                            <button class="button" onclick="editProfile('${profile.id}')">Edit</button>
+                            <button class="button" onclick="duplicateProfile('${profile.id}')">Duplicate</button>
+                            <button class="button" onclick="deleteProfile('${profile.id}')">Delete</button>
+                        ` : ''}
+                        ${profile.id !== currentProfileId ? `
+                            <button class="button" onclick="setDefaultProfile('${profile.id}')">Set Default</button>
+                        ` : ''}
+                        <button class="button" onclick="exportProfile('${profile.id}')">Export</button>
+                    </div>
+                `;
+                list.appendChild(li);
+            });
+        }
+
+        // Create new profile (duplicate default)
+        function createProfile() {
+            const defaultProfile = profiles.find(p => p.id === 'braze-default') || createDefaultProfile();
+            const newProfile = {
+                id: 'custom-' + Date.now(),
+                name: 'Custom Profile ' + (profiles.filter(p => !p.isReadOnly).length + 1),
+                isDefault: false,
+                isReadOnly: false,
+                specs: JSON.parse(JSON.stringify(defaultProfile.specs)),
+                aliases: JSON.parse(JSON.stringify(defaultProfile.aliases || DEFAULT_ALIASES))
+            };
+            // Don't add to profiles array yet - only add when saved
+            editingProfileId = newProfile.id;
+            document.getElementById('profile-name-input').value = newProfile.name;
+            document.getElementById('profile-list-container').style.display = 'none';
+            document.getElementById('edit-profile-container').classList.add('active');
+            // Temporarily add to profiles array for editing (will be removed on cancel)
+            profiles.push(newProfile);
+            renderProfileEditor(newProfile);
+        }
+
+        // Edit profile
+        function editProfile(profileId) {
+            editingProfileId = profileId;
+            const profile = profiles.find(p => p.id === profileId);
+            if (!profile) return;
+
+            document.getElementById('profile-name-input').value = profile.name;
+            document.getElementById('profile-list-container').style.display = 'none';
+            document.getElementById('edit-profile-container').classList.add('active');
+            renderProfileEditor(profile);
+        }
+
+        // Render profile editor
+        function renderProfileEditor(profile) {
+            const editor = document.getElementById('profile-specs-editor');
+            let html = '<h3 style="font-size: 12px; margin-bottom: 12px;">Edit Specifications</h3>';
+            
+            // Alias Editor Section
+            if (!profile.isReadOnly) {
+                html += '<div style="margin-bottom: 24px; padding: 12px; border: 1px solid var(--figma-color-border); border-radius: 6px;">';
+                html += '<h4 style="font-size: 11px; font-weight: 600; margin-bottom: 8px;">Layer Name Aliases</h4>';
+                html += '<p style="font-size: 10px; color: var(--figma-color-text-secondary); margin-bottom: 12px;">Configure which layer names match each spec element. Add aliases separated by commas.</p>';
+                html += '<table class="edit-spec-table"><thead><tr><th>Spec Element</th><th>Aliases (comma-separated)</th></tr></thead><tbody>';
+                
+                const aliases = profile.aliases || DEFAULT_ALIASES;
+                Object.keys(aliases).forEach(key => {
+                    const aliasList = Array.isArray(aliases[key]) ? aliases[key].join(', ') : '';
+                    html += `
+                        <tr>
+                            <td style="font-weight: 500;">${key}</td>
+                            <td><input type="text" value="${aliasList}" data-alias-key="${key}" style="width: 100%;" placeholder="e.g. title, header, h1" /></td>
+                        </tr>
+                    `;
+                });
+                html += '</tbody></table>';
+                html += '</div>';
+            }
+            
+            Object.keys(profile.specs).forEach(channelKey => {
+                const channel = profile.specs[channelKey];
+                html += `<div style="margin-bottom: 24px;">`;
+                html += `<h4 style="font-size: 11px; font-weight: 600; margin-bottom: 8px;">${channel.name}</h4>`;
+                
+                // Text Limits
+                if (channel.textLimits && channel.textLimits.length > 0) {
+                    html += '<h5 style="font-size: 10px; margin-top: 12px; margin-bottom: 6px;">Text Limits</h5>';
+                    html += '<table class="edit-spec-table"><thead><tr><th>Element</th><th>Hard Limit</th><th>Recommended</th><th>Notes</th></tr></thead><tbody>';
+                    channel.textLimits.forEach((limit, idx) => {
+                        html += `
+                            <tr>
+                                <td><input type="text" value="${limit.element}" data-channel="${channelKey}" data-type="textLimits" data-index="${idx}" data-field="element" /></td>
+                                <td><input type="text" value="${limit.hardLimit || ''}" data-channel="${channelKey}" data-type="textLimits" data-index="${idx}" data-field="hardLimit" /></td>
+                                <td><input type="text" value="${limit.recommended || ''}" data-channel="${channelKey}" data-type="textLimits" data-index="${idx}" data-field="recommended" /></td>
+                                <td><input type="text" value="${limit.notes || ''}" data-channel="${channelKey}" data-type="textLimits" data-index="${idx}" data-field="notes" /></td>
+                            </tr>
+                        `;
+                    });
+                    html += '</tbody></table>';
+                }
+
+                // Image Specs
+                if (channel.imageSpecs && channel.imageSpecs.length > 0) {
+                    html += '<h5 style="font-size: 10px; margin-top: 12px; margin-bottom: 6px;">Image Specifications</h5>';
+                    html += '<table class="edit-spec-table"><thead><tr><th>Type</th><th>Aspect Ratio</th><th>Dimensions</th><th>File Size</th><th>Notes</th></tr></thead><tbody>';
+                    channel.imageSpecs.forEach((spec, idx) => {
+                        html += `
+                            <tr>
+                                <td><input type="text" value="${spec.type}" data-channel="${channelKey}" data-type="imageSpecs" data-index="${idx}" data-field="type" /></td>
+                                <td><input type="text" value="${spec.aspectRatio || ''}" data-channel="${channelKey}" data-type="imageSpecs" data-index="${idx}" data-field="aspectRatio" /></td>
+                                <td><input type="text" value="${spec.dimensions || ''}" data-channel="${channelKey}" data-type="imageSpecs" data-index="${idx}" data-field="dimensions" /></td>
+                                <td><input type="text" value="${spec.fileSize || ''}" data-channel="${channelKey}" data-type="imageSpecs" data-index="${idx}" data-field="fileSize" /></td>
+                                <td><input type="text" value="${spec.notes || ''}" data-channel="${channelKey}" data-type="imageSpecs" data-index="${idx}" data-field="notes" /></td>
+                            </tr>
+                        `;
+                    });
+                    html += '</tbody></table>';
+                }
+                
+                html += '</div>';
+            });
+
+            editor.innerHTML = html;
+
+            // Add input listeners for specs
+            editor.querySelectorAll('input[data-channel]').forEach(input => {
+                input.addEventListener('change', (e) => {
+                    const { channel, type, index, field } = e.target.dataset;
+                    const profile = profiles.find(p => p.id === editingProfileId);
+                    if (profile && profile.specs[channel] && profile.specs[channel][type]) {
+                        profile.specs[channel][type][index][field] = e.target.value;
+                    }
+                });
+            });
+
+            // Add input listeners for aliases
+            editor.querySelectorAll('input[data-alias-key]').forEach(input => {
+                input.addEventListener('change', (e) => {
+                    const aliasKey = e.target.dataset.aliasKey;
+                    const profile = profiles.find(p => p.id === editingProfileId);
+                    if (profile && !profile.isReadOnly) {
+                        if (!profile.aliases) profile.aliases = {};
+                        // Parse comma-separated values, trim whitespace, filter empty
+                        const values = e.target.value.split(',').map(v => v.trim()).filter(v => v.length > 0);
+                        profile.aliases[aliasKey] = values;
+                    }
+                });
+            });
+        }
+
+        // Cancel edit
+        function cancelEdit() {
+            editingProfileId = null;
+            document.getElementById('profile-list-container').style.display = 'block';
+            document.getElementById('edit-profile-container').classList.remove('active');
+            // Reload profiles from storage to discard any unsaved changes
+            // This will restore the saved state and remove any new profiles that weren't saved
+            loadProfiles();
+        }
+
+        // Save profile
+        async function saveProfile() {
+            const profile = profiles.find(p => p.id === editingProfileId);
+            if (!profile) return;
+
+            profile.name = document.getElementById('profile-name-input').value;
+            // Profile is already in the array (added in createProfile or already existed)
+            // Now save to storage
+            await saveProfiles();
+            renderProfileList();
+            editingProfileId = null;
+            document.getElementById('profile-list-container').style.display = 'block';
+            document.getElementById('edit-profile-container').classList.remove('active');
+        }
+
+        // Duplicate profile
+        function duplicateProfile(profileId) {
+            const profile = profiles.find(p => p.id === profileId);
+            if (!profile) return;
+
+            const newProfile = {
+                id: 'custom-' + Date.now(),
+                name: profile.name + ' (Copy)',
+                isDefault: false,
+                isReadOnly: false,
+                specs: JSON.parse(JSON.stringify(profile.specs)),
+                aliases: JSON.parse(JSON.stringify(profile.aliases || DEFAULT_ALIASES))
+            };
+            profiles.push(newProfile);
+            saveProfiles();
+            renderProfileList();
+        }
+
+        // Delete profile
+        function deleteProfile(profileId) {
+            if (confirm('Are you sure you want to delete this profile?')) {
+                profiles = profiles.filter(p => p.id !== profileId);
+                if (currentProfileId === profileId) {
+                    currentProfileId = 'braze-default';
+                    updateProfileReferences();
+                }
+                saveProfiles();
+                renderProfileList();
+                updateProfileSelector();
+            }
+        }
+
+        // Set default profile
+        function setDefaultProfile(profileId) {
+            currentProfileId = profileId;
+            updateProfileReferences();
+            updateProfileSelector();
+            saveProfiles();
+            renderProfileList();
+        }
+
+        // Export profile as JSON
+        function exportProfile(profileId) {
+            const profile = profiles.find(p => p.id === profileId);
+            if (!profile) return;
+
+            const exportData = {
+                name: profile.name,
+                specs: profile.specs,
+                aliases: profile.aliases || DEFAULT_ALIASES
+            };
+
+            const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = profile.name.replace(/[^a-z0-9]/gi, '_') + '.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Import profile from JSON
+        function importProfile() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    try {
+                        const data = JSON.parse(event.target.result);
+                        if (!data.specs) {
+                            alert('Invalid profile file format');
+                            return;
+                        }
+
+                        const newProfile = {
+                            id: 'custom-' + Date.now(),
+                            name: data.name || 'Imported Profile',
+                            isDefault: false,
+                            isReadOnly: false,
+                            specs: data.specs,
+                            aliases: data.aliases || JSON.parse(JSON.stringify(DEFAULT_ALIASES))
+                        };
+                        profiles.push(newProfile);
+                        saveProfiles();
+                        renderProfileList();
+                        updateProfileSelector();
+                    } catch (err) {
+                        alert('Error importing profile: ' + err.message);
+                    }
+                };
+                reader.readAsText(file);
+            };
+            input.click();
+        }
+
+        // Update profile selector dropdown
+        function updateProfileSelector() {
+            const select = document.getElementById('profile');
+            select.innerHTML = '';
+            profiles.forEach(profile => {
+                const option = document.createElement('option');
+                option.value = profile.id;
+                option.textContent = profile.name;
+                if (profile.id === currentProfileId) option.selected = true;
+                select.appendChild(option);
+            });
+        }
+
+        // Modal handlers
+        document.getElementById('settings-btn').addEventListener('click', () => {
+            document.getElementById('settings-modal').classList.add('active');
+            loadProfiles();
+        });
+
+        document.getElementById('modal-close-btn').addEventListener('click', () => {
+            document.getElementById('settings-modal').classList.remove('active');
+            cancelEdit();
+        });
+
+        // Close modal when clicking overlay
+        document.getElementById('settings-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'settings-modal') {
+                document.getElementById('settings-modal').classList.remove('active');
+                cancelEdit();
+            }
+        });
+
+        document.getElementById('create-profile-btn').addEventListener('click', createProfile);
+        document.getElementById('import-profile-btn').addEventListener('click', importProfile);
+        document.getElementById('cancel-edit-btn').addEventListener('click', cancelEdit);
+        document.getElementById('save-profile-btn').addEventListener('click', saveProfile);
+
+        document.getElementById('profile').addEventListener('change', (e) => {
+            currentProfileId = e.target.value;
+            updateProfileReferences();
+            saveProfiles();
+        });
+
+        // Listen for profile data from code.js
+        window.onmessage = (event) => {
+            const msg = event.data.pluginMessage;
+            if (msg.type === 'selection-changed') {
+                window.currentSelectionData = msg.data;
+                validateSelection(msg.data);
+            } else if (msg.type === 'scan-results-raw') {
+                const processedResults = processScanResults(msg.data);
+                displayScanResults(processedResults);
+                document.querySelector('.tab[data-tab="scan-results"]').click();
+            } else if (msg.type === 'profiles-loaded') {
+                profiles = msg.data.profiles || [];
+                // Ensure default profile exists
+                if (!profiles.find(p => p.id === 'braze-default')) {
+                    profiles.unshift(createDefaultProfile());
+                }
+                // Ensure all profiles have aliases (migration for old profiles)
+                profiles.forEach(profile => {
+                    if (!profile.aliases) {
+                        profile.aliases = JSON.parse(JSON.stringify(DEFAULT_ALIASES));
+                    }
+                });
+                currentProfileId = msg.data.defaultProfileId || 'braze-default';
+                updateProfileSelector();
+                updateProfileReferences();
+                renderProfileList();
+            }
+        };
+
+        // Initialize: Load profiles on startup
+        loadProfiles();
+    </script>
+</body>
+
+</html>
